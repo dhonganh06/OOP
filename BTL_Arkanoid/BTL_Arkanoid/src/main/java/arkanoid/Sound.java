@@ -8,6 +8,21 @@ import java.net.URL;
 import java.util.HashMap;
     public class Sound {
         private static final arkanoid.Sound instance = new arkanoid.Sound();
+
+        private void loadSoundEffect(String name, String filePath) {
+            try {
+                URL resourceUrl = getClass().getResource(filePath);
+                if (resourceUrl == null) {
+                    System.err.println("Không tìm thấy SFX: " + filePath);
+                    return;
+                }
+                AudioClip sound = new AudioClip(resourceUrl.toExternalForm());
+                soundEffects.put(name, sound);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
         private Sound() {
             loadBackgroundMusic("/audio/Sound.mp3");
             loadSoundEffect("bounce", "/audio/ball_sound.wav");
@@ -59,19 +74,7 @@ import java.util.HashMap;
                 e.printStackTrace();
             }
         }
-        private void loadSoundEffect(String name, String filePath) {
-            try {
-                URL resourceUrl = getClass().getResource(filePath);
-                if (resourceUrl == null) {
-                    System.err.println("Không tìm thấy SFX: " + filePath);
-                    return;
-                }
-                AudioClip sound = new AudioClip(resourceUrl.toExternalForm());
-                soundEffects.put(name, sound);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
+
     }
 
 

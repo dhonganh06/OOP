@@ -42,7 +42,7 @@ public class ArkanoidGame extends Application {
     }
 
     private void showStartMenu() {
-        Image backgroundImage = new Image(ArkanoidGame.class.getResource("/images/menu_background.jpg").toString());
+        Image backgroundImage = new Image(ArkanoidGame.class.getResource("/images/menu_background.png").toString());
         ImageView backgroundImageView = new ImageView(backgroundImage);
         backgroundImageView.setFitWidth(800);
         backgroundImageView.setFitHeight(600);
@@ -155,13 +155,13 @@ public class ArkanoidGame extends Application {
         Color messageColor;
 
         if (wonGame) {
-            imagePath = "/images/you_win_background.jpg";
+            imagePath = "/images/you_win_background.png";
             message = "YOU WIN!\nFinal Score: " + finalScore;
             messageColor = Color.LIMEGREEN;
             Sound.getInstance().stopMusic();
             Sound.getInstance().playSound("gamewin");
         } else {
-            imagePath = "/images/game_over_background.jpg";
+            imagePath = "/images/game_over_background.png";
             message = "GAME OVER\nFinal Score: " + finalScore;
             messageColor = Color.RED;
             Sound.getInstance().stopMusic();

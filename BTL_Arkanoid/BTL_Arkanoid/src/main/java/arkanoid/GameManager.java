@@ -28,14 +28,14 @@ public class GameManager {
     private List<Brick> bricks;
     private List<PowerUp> powerUps;
     private List<Bullet> bullets;
-    private Image backgroundImage;
+    private Image[] levelBackgrounds;
     private int score;
     private int lives;
     private double rate;
     private int currentLevel;
 
     public GameManager() {
-        paddle = new Paddle(350, 490, 150, 30);
+        paddle = new Paddle(350, 490, 100, 25);
         ball = new Ball(400, 300, 20, 20);
         bricks = new ArrayList<>();
         powerUps = new ArrayList<>();
@@ -45,11 +45,13 @@ public class GameManager {
         currentState = GameState.PLAYING;
         currentLevel = 1;
 
+        levelBackgrounds = new Image[4];
         try {
-            backgroundImage = new Image(GameManager.class.getResource("/images/background.jpg").toString());
+            levelBackgrounds[1] = new Image(getClass().getResource("/images/background_level1.png").toString());
+            levelBackgrounds[2] = new Image(getClass().getResource("/images/background_level2.png").toString());
+            levelBackgrounds[3] = new Image(getClass().getResource("/images/background_level3.png").toString());
         } catch (Exception e) {
-            System.out.println("Lỗi không tải");
-            backgroundImage = null;
+            System.out.println("Lỗi load background level: " + e.getMessage());
         }
 
         loadLevel(currentLevel);
@@ -71,6 +73,7 @@ public class GameManager {
     }
 
     private void loadLevel(int levelNumber) {
+        paddle = new Paddle(350, 490, 150, 30);
         bricks.clear();
         powerUps.clear();
         bullets.clear();
@@ -147,13 +150,11 @@ public class GameManager {
                     score += 10;
                     ballBrickIterator.remove();
                     rate = Math.random();
-                    if (rate <=  0.2) {
+                    if (rate <= 0.08) {
                         powerUps.add(new ExpandPaddlePowerUp(brick.getX(), brick.getY(), 20, 20));
-                    }
-                    if (rate <= 0.4&& rate >0.2) {
+                    } else if (rate <= 0.15) {
                         powerUps.add(new Shooterpowerup(brick.getX(), brick.getY(), 20, 20));
-                    }
-                    if (rate <= 0.5&& rate > 0.4) {
+                    } else if (rate <= 0.20) {
                         powerUps.add(new Bomb(brick.getX(), brick.getY(), 20, 20));
                     }
 
@@ -240,8 +241,8 @@ public class GameManager {
 
 
     public void render(GraphicsContext gc) {
-        if (backgroundImage != null) {
-            gc.drawImage(backgroundImage, 0, 0, 800, 540);
+        if (levelBackgrounds[currentLevel] != null) {
+            gc.drawImage(levelBackgrounds[currentLevel], 0, 0, 800, 540);
         } else {
             gc.setFill(Color.BLACK);
             gc.fillRect(0, 0, 800, 540);
